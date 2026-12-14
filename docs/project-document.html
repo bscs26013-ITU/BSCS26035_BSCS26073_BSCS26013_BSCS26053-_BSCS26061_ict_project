@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kirayadar: Tenant Rights Assistant, a RAG chatbot for the Punjab Rented Premises Act 2009</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--a:#2F4A8A;--tint:#E8ECF6;--ink:#1b1f1d;--mute:#5b625f;--line:#d6dcd9;--soft:#f5f7f6}
+@page{size:A4;margin:18mm 18mm 20mm;@bottom-center{content:counter(page);font:9pt Inter,"Segoe UI",Arial,sans-serif;color:#5b625f}}
+@page:first{@bottom-center{content:""}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e9ecea;color:var(--ink);font:10pt/1.55 Inter,"Segoe UI",Helvetica,Arial,sans-serif}
+.doc{max-width:174mm;margin:0 auto;background:#fff;padding:18mm}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;color:var(--ink);margin:0}
+h2{font-size:17pt;line-height:1.2;margin:0 0 3mm;padding-top:2mm;break-after:avoid;border-top:2px solid var(--a)}
+h2 .n{color:var(--a);margin-right:2mm}
+h2 svg.ic{display:inline-block;width:6mm;height:6mm;vertical-align:-1.2mm;margin-right:2mm}
+h3{font-size:11.5pt;margin:4mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.5mm;orphans:3;widows:3}
+section{margin:0 0 9mm}
+ul,ol{margin:0 0 3mm;padding-left:5mm}
+li{margin-bottom:1mm;break-inside:avoid}
+#test-results{table-layout:fixed}
+code,pre{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:8.8pt}
+code{background:var(--soft);padding:0 1.2mm;border-radius:1mm}
+pre{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--a);padding:2.5mm 3.5mm;margin:0 0 3mm;break-inside:avoid;white-space:pre-wrap}
+figure{margin:3mm 0 4mm;break-inside:avoid;page-break-inside:avoid}
+figcaption{font-size:8.5pt;color:var(--mute);margin-top:1.5mm}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;fill:#1b1f1d}
+.bx{fill:#fff;stroke:#2F4A8A;stroke-width:1.5}
+.bt{fill:#E8ECF6;stroke:#2F4A8A;stroke-width:1.5}
+.bg{fill:#f5f7f6;stroke:#8c9692;stroke-width:1.5}
+.ac{fill:#2F4A8A;stroke:#2F4A8A;stroke-width:1.5}
+.dk{fill:#3d4542;stroke:#3d4542;stroke-width:1.5}
+.ln{stroke:#2F4A8A;stroke-width:1.5;fill:none;marker-end:url(#ar)}
+.ld{stroke:#2F4A8A;stroke-width:1.5;fill:none;stroke-dasharray:5 4;marker-end:url(#ar)}
+.lf{stroke:#8c9692;stroke-width:1.5;fill:none}
+.lf2{stroke:#8c9692;stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+svg text.b{font-weight:600}
+svg text.c{text-anchor:middle}
+svg text.e{text-anchor:end}
+svg text.w{fill:#fff}
+svg text.m{fill:#5b625f}
+svg text.a{fill:#2F4A8A}
+svg text.h{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.cover{min-height:245mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page;page-break-after:always;margin-bottom:0}
+.kicker{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--a);font-weight:600;margin-bottom:6mm}
+.cover h1{font-size:30pt;line-height:1.12;font-weight:700;margin-bottom:5mm}
+.cover .sub{font-size:12pt;color:var(--mute);max-width:130mm}
+.blanks{margin-top:14mm}
+.blanks div{display:flex;align-items:flex-end;gap:4mm;margin-bottom:6mm;font-size:10pt}
+.blanks span{width:32mm;color:var(--mute)}
+.blanks i{flex:1;border-bottom:1px solid #8c9692;height:6mm}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0}
+.stat{border:1px solid var(--line);border-top:3px solid var(--a);border-radius:1.5mm;padding:3mm;break-inside:avoid;background:#fff}
+.stat b{display:block;font:700 22pt/1 "Source Serif 4",Georgia,serif;color:var(--a)}
+.stat small{display:block;margin-top:1.5mm;font-size:8.5pt;color:var(--mute);line-height:1.35}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:center;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;break-inside:auto}
+th,td{text-align:left;vertical-align:top;padding:1.8mm 2.4mm;border-bottom:1px solid var(--line)}
+th{background:var(--tint);color:#22386A;font-weight:600;border-bottom:2px solid var(--a)}
+tr{break-inside:avoid;page-break-inside:avoid}
+.tc{text-align:center}
+.note{border-left:3px solid var(--a);background:var(--tint);padding:2.5mm 3.5mm;margin:0 0 3mm;break-inside:avoid;font-size:9.5pt}
+@media print{body{background:#fff}.doc{max-width:none;padding:0;margin:0}}
+@media screen{.doc{margin:8mm auto;box-shadow:0 1px 8px rgba(0,0,0,.12)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 z" fill="#2F4A8A"/></marker></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-cite" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></g></symbol><symbol id="i-lang" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g></symbol><symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g></symbol><symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-6 4 12 3-6h4"/></g></symbol><symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v5M9.5 10.5h5"/></g></symbol><symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol><symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></g></symbol><symbol id="i-theme" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z"/></g></symbol><symbol id="i-none" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></g></symbol><symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></g></symbol><symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></g></symbol><symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></g></symbol><symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></g></symbol><symbol id="i-rows" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="4"/><rect x="4" y="10" width="16" height="4"/><rect x="4" y="16" width="16" height="4"/></g></symbol><symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></g></symbol><symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></g></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="#2F4A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M9 5h10v10"/></g></symbol></defs></svg>
+<div class="doc">
+
+<div class="cover">
+<div>
+<svg width="44" height="44" style="color:#2F4A8A;display:block;width:44px;height:44px;margin-bottom:6mm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Kirayadar"><title>Kirayadar</title><path d="M9.56 2.14 A7.5 7.5 0 1 0 17.94 12.34 A6.6 6.6 0 0 1 9.56 2.14 Z"/><path d="M13.40 5.60 L14.11 7.33 L15.97 7.47 L14.54 8.67 L14.99 10.48 L13.40 9.50 L11.81 10.48 L12.26 8.67 L10.83 7.47 L12.69 7.33Z"/><path d="M11 17V22.8M11 19.5H14.5M11 21.8H13.5"/></svg>
+
+<div class="kicker">Project report</div>
+<h1>Kirayadar: Tenant Rights Assistant</h1>
+<p class="sub" style="color:#1b1f1d;font-size:14pt;margin-bottom:3mm">A RAG chatbot for the Punjab Rented Premises Act 2009. Your rights as a tenant, straight from the Act.</p>
+<p class="sub">A web chatbot that answers tenants' and landlords' questions only from the text of the Act, in English, Urdu and Roman Urdu, and always names the section it used.</p>
+<div class="blanks">
+<div><span>Submitted by</span><i></i></div>
+<div><span>Roll number</span><i></i></div>
+<div><span>Course</span><i></i></div>
+<div><span>Instructor</span><i></i></div>
+<div><span>Date</span><i></i></div>
+</div>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b>36</b><small>sections of the Act, one searchable record each</small></div>
+<div class="stat"><b>4</b><small>sections retrieved for every question</small></div>
+<div class="stat"><b>768</b><small>numbers in each embedding vector</small></div>
+<div class="stat"><b>0.2</b><small>model temperature, for steady answers</small></div>
+</div>
+</div>
+</div>
+
+<section id="s1">
+<h2><span class="n">1</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>The problem and our goal</h2>
+<p>The Punjab Rented Premises Act 2009 decides who may evict a tenant, when rent may rise, who may enter the property and where a dispute is heard. It runs to about 13 pages of formal legal English, split into 36 numbered sections. Most tenants will never read it, and many cannot easily follow it. They ask a neighbour, a property dealer or a search engine instead, and often get a confident answer that is wrong.</p>
+<p>Our goal was a chatbot that closes that gap with one strict rule: <b>every answer must come from the Act itself, with the section named.</b> If the Act says nothing on the question, the bot must say so instead of guessing. Someone who doubts an answer can open the cited section and read the law in its own words.</p>
+<figure>
+<svg viewBox="-1 -1 682 212" role="img" aria-label="From a 13-page Act to a short cited answer">
+<rect class="bg" x="0" y="10" width="160" height="190" rx="6"/>
+<text class="c b" x="80" y="38">Punjab Rented</text>
+<text class="c b" x="80" y="56">Premises Act 2009</text>
+<rect x="18" y="74" width="124" height="6" fill="#c5ccc9"/><rect x="18" y="88" width="104" height="6" fill="#c5ccc9"/><rect x="18" y="102" width="124" height="6" fill="#c5ccc9"/><rect x="18" y="116" width="94" height="6" fill="#c5ccc9"/><rect x="18" y="130" width="124" height="6" fill="#c5ccc9"/><rect x="18" y="144" width="110" height="6" fill="#c5ccc9"/>
+<text class="c m" x="80" y="176">13 pages, 36 sections</text>
+<path class="ln" d="M164,105 H226"/>
+<rect class="bt" x="230" y="45" width="210" height="120" rx="6"/>
+<text class="c b" x="335" y="78">Tenant Rights Assistant</text>
+<text class="c" x="335" y="102">finds the relevant sections,</text>
+<text class="c" x="335" y="120">then answers from them only</text>
+<text class="c m" x="335" y="146">no outside knowledge</text>
+<path class="ln" d="M444,105 H506"/>
+<rect class="bx" x="510" y="25" width="170" height="160" rx="6"/>
+<text class="c b" x="595" y="56">Plain answer</text>
+<text class="c" x="595" y="82">Short, in the user's</text>
+<text class="c" x="595" y="100">language, ending with</text>
+<text class="c b a" x="595" y="126">(Section 12)</text>
+<text class="c m" x="595" y="154">or: not found in the Act</text>
+</svg>
+<figcaption>Figure 1. The idea in one picture: a long legal text in, a short cited answer out.</figcaption>
+</figure>
+<h3>What the project must do</h3>
+<ul>
+<li>Answer from the Act only, and cite the section in a fixed form such as (Section 12) or (Sections 7 and 15).</li>
+<li>Refuse clearly when the Act does not cover the question.</li>
+<li>Work in English, Urdu and Roman Urdu, by typing or by voice.</li>
+<li>Run on an ordinary laptop with one free API key and no other accounts.</li>
+</ul>
+</section>
+
+<section id="s2">
+<h2><span class="n">2</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>What we built</h2>
+<p>The app is a single web page backed by a small Python server. The user types or speaks a question, watches the answer appear word by word, and can open the exact sections behind it. Figure 2 lists the features.</p>
+<figure>
+<svg viewBox="-1 -1 682 332" role="img" aria-label="Nine features of the app">
+<g>
+<rect class="bx" x="0" y="0" width="216" height="102" rx="8"/><use href="#i-cite" x="184" y="14" width="24" height="24"/><circle class="ac" cx="24" cy="26" r="12"/><text class="c w b" x="24" y="31">1</text><text class="b" x="46" y="31">Cited answers</text><text x="16" y="58">Every answer names its</text><text x="16" y="76">section; a source sheet</text><text x="16" y="94">shows the exact text.</text>
+<rect class="bx" x="232" y="0" width="216" height="102" rx="8"/><use href="#i-lang" x="416" y="14" width="24" height="24"/><circle class="ac" cx="256" cy="26" r="12"/><text class="c w b" x="256" y="31">2</text><text class="b" x="278" y="31">Three languages</text><text x="248" y="58">English, Urdu and Roman</text><text x="248" y="76">Urdu, for questions and</text><text x="248" y="94">for answers.</text>
+<rect class="bx" x="464" y="0" width="216" height="102" rx="8"/><use href="#i-mic" x="648" y="14" width="24" height="24"/><circle class="ac" cx="488" cy="26" r="12"/><text class="c w b" x="488" y="31">3</text><text class="b" x="510" y="31">Voice in and out</text><text x="480" y="58">Speak a question, then</text><text x="480" y="76">listen to the answer</text><text x="480" y="94">read aloud.</text>
+<rect class="bx" x="0" y="114" width="216" height="102" rx="8"/><use href="#i-wave" x="184" y="128" width="24" height="24"/><circle class="ac" cx="24" cy="140" r="12"/><text class="c w b" x="24" y="145">4</text><text class="b" x="46" y="145">Streaming</text><text x="16" y="172">Words appear as they are</text><text x="16" y="190">written, so there is no</text><text x="16" y="208">long blank wait.</text>
+<rect class="bx" x="232" y="114" width="216" height="102" rx="8"/><use href="#i-chat" x="416" y="128" width="24" height="24"/><circle class="ac" cx="256" cy="140" r="12"/><text class="c w b" x="256" y="145">5</text><text class="b" x="278" y="145">Follow-up ideas</text><text x="248" y="172">Up to three next questions</text><text x="248" y="190">in the language of the</text><text x="248" y="208">answer.</text>
+<rect class="bx" x="464" y="114" width="216" height="102" rx="8"/><use href="#i-clock" x="648" y="128" width="24" height="24"/><circle class="ac" cx="488" cy="140" r="12"/><text class="c w b" x="488" y="145">6</text><text class="b" x="510" y="145">Chat history</text><text x="480" y="172">Past chats are kept in the</text><text x="480" y="190">browser and can be</text><text x="480" y="208">reopened later.</text>
+<rect class="bx" x="0" y="228" width="216" height="102" rx="8"/><use href="#i-book" x="184" y="242" width="24" height="24"/><circle class="ac" cx="24" cy="254" r="12"/><text class="c w b" x="24" y="259">7</text><text class="b" x="46" y="259">Browse the Act</text><text x="16" y="286">Read all 36 sections</text><text x="16" y="304">without asking anything.</text>
+<rect class="bx" x="232" y="228" width="216" height="102" rx="8"/><use href="#i-theme" x="416" y="242" width="24" height="24"/><circle class="ac" cx="256" cy="254" r="12"/><text class="c w b" x="256" y="259">8</text><text class="b" x="278" y="259">Dark and light</text><text x="248" y="286">Two themes, so the page</text><text x="248" y="304">suits the reader's screen.</text>
+<rect class="bt" x="464" y="228" width="216" height="102" rx="8"/><use href="#i-none" x="648" y="242" width="24" height="24"/><circle class="ac" cx="488" cy="254" r="12"/><text class="c w b" x="488" y="259">9</text><text class="b" x="510" y="259">Refusal when silent</text><text x="480" y="286">If the Act does not cover</text><text x="480" y="304">the question, it says so.</text>
+</g>
+</svg>
+<figcaption>Figure 2. The nine features of the finished app.</figcaption>
+</figure>
+</section>
+
+<section id="s3">
+<h2><span class="n">3</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg>Technology stack</h2>
+<p>We kept the stack small so that anyone can install and run it. There is no build step, no database server and no container. The whole app is one Python process that serves both the API and the web page.</p>
+<figure>
+<svg viewBox="-1 -1 682 332" role="img" aria-label="Layered technology stack">
+<rect class="ac" x="0" y="0" width="150" height="56" rx="6"/><text class="c w b" x="75" y="33">Browser</text>
+<rect class="bt" x="158" y="0" width="522" height="56" rx="6"/><text class="b" x="174" y="24">HTML, CSS and plain JavaScript</text><text class="m" x="174" y="43">Server-Sent Events for streaming; browser speech synthesis for read aloud</text>
+<rect class="ac" x="0" y="66" width="150" height="56" rx="6"/><text class="c w b" x="75" y="99">Server</text>
+<rect class="bt" x="158" y="66" width="522" height="56" rx="6"/><text class="b" x="174" y="90">FastAPI and uvicorn</text><text class="m" x="174" y="109">One process: four API routes plus the static web folder</text>
+<rect class="ac" x="0" y="132" width="150" height="56" rx="6"/><text class="c w b" x="75" y="165">Retrieval</text>
+<rect class="bt" x="158" y="132" width="522" height="56" rx="6"/><text class="b" x="174" y="156">pypdf, a JSON index and plain Python</text><text class="m" x="174" y="175">Read the PDF once; rank sections by cosine similarity in Python</text>
+<rect class="ac" x="0" y="198" width="150" height="56" rx="6"/><text class="c w b" x="75" y="231">Models</text>
+<rect class="bt" x="158" y="198" width="522" height="56" rx="6"/><text class="b" x="174" y="222">Google Gemini through the google-genai SDK</text><text class="m" x="174" y="241">gemini-embedding-001 (768 dimensions) and Gemini Flash</text>
+<rect class="ac" x="0" y="264" width="150" height="56" rx="6"/><text class="c w b" x="75" y="297">Runtime</text>
+<rect class="bt" x="158" y="264" width="522" height="56" rx="6"/><text class="b" x="174" y="288">Python 3.11 or newer</text><text class="m" x="174" y="307">python-dotenv reads the API key from the .env file</text>
+</svg>
+<figcaption>Figure 3. The five layers, from what the user sees down to the runtime.</figcaption>
+</figure>
+<table>
+<thead><tr><th style="width:27%">Part</th><th style="width:30%">Tool</th><th>Why we chose it</th></tr></thead>
+<tbody>
+<tr><td>Language</td><td>Python 3.11+</td><td>Strong libraries for PDFs, vectors and the Gemini SDK; easy to read and run.</td></tr>
+<tr><td>Web server</td><td>FastAPI + uvicorn</td><td>Small, fast, and supports streaming responses; serves the web page too.</td></tr>
+<tr><td>PDF reading</td><td>pypdf</td><td>The Act is a text PDF, so plain text extraction is enough. No OCR needed.</td></tr>
+<tr><td>Embeddings</td><td>gemini-embedding-001, 768 dimensions</td><td>Understands meaning across English, Urdu and Roman Urdu; 768 numbers keep storage small.</td></tr>
+<tr><td>Vector index</td><td>data/index.json, cosine search in Python</td><td>36 vectors need no database; the file ships with the code, starts instantly and fits a serverless host such as Vercel.</td></tr>
+<tr><td>Answers and speech to text</td><td>Gemini Flash</td><td>Fast, low cost, handles Urdu, and one model covers both text and audio.</td></tr>
+<tr><td>Read aloud</td><td>Browser speech synthesis</td><td>Free, nothing to install, and works offline once the page is open.</td></tr>
+<tr><td>Frontend</td><td>Plain HTML, CSS, JavaScript; Server-Sent Events</td><td>No build tooling; SSE gives word-by-word streaming with very little code.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="s4">
+<h2><span class="n">4</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>How RAG works</h2>
+<p>RAG stands for retrieval-augmented generation. The model is not asked to remember the law. We first retrieve the few sections that matter, then ask the model to write an answer using only those sections. The work happens in two lanes: ingestion runs once, and the ask lane runs for every question.</p>
+<figure>
+<svg viewBox="-1 -1 682 394" role="img" aria-label="Ingest and ask pipelines">
+<text class="b a" x="0" y="14">INGEST: runs once</text>
+<rect class="bg" x="0" y="26" width="112" height="64" rx="6"/><text class="c b" x="56" y="54">PDF</text><text class="c m" x="56" y="73">data/act.pdf</text>
+<rect class="bg" x="142" y="26" width="112" height="64" rx="6"/><text class="c b" x="198" y="54">Extract</text><text class="c m" x="198" y="73">text (pypdf)</text>
+<rect class="bg" x="284" y="26" width="112" height="64" rx="6"/><text class="c b" x="340" y="54">Split into</text><text class="c m" x="340" y="73">36 sections</text>
+<rect class="bg" x="426" y="26" width="112" height="64" rx="6"/><text class="c b" x="482" y="54">Embed each</text><text class="c m" x="482" y="73">768 numbers</text>
+<rect class="ac" x="568" y="26" width="112" height="64" rx="6"/><text class="c w b" x="624" y="54">Save to</text><text class="c w" x="624" y="73">index.json</text>
+<path class="ln" d="M112,58 H140"/><path class="ln" d="M254,58 H282"/><path class="ln" d="M396,58 H424"/><path class="ln" d="M538,58 H566"/>
+<text class="b a" x="0" y="140">ASK: runs for every question</text>
+<rect class="bt" x="0" y="154" width="140" height="76" rx="6"/><text class="c b" x="70" y="178">1 Question</text><text class="c" x="70" y="198">typed or spoken</text>
+<rect class="bt" x="180" y="154" width="140" height="76" rx="6"/><text class="c b" x="250" y="178">2 Rewrite</text><text class="c" x="250" y="198">into the Act's legal</text><text class="c m" x="250" y="216">wording</text>
+<rect class="bt" x="360" y="154" width="140" height="76" rx="6"/><text class="c b" x="430" y="178">3 Embed</text><text class="c" x="430" y="198">same model as the</text><text class="c" x="430" y="216">stored sections</text>
+<rect class="ac" x="540" y="154" width="140" height="76" rx="6"/><text class="c w b" x="610" y="178">4 Retrieve</text><text class="c w" x="610" y="198">cosine in Python,</text><text class="c w" x="610" y="216">top 4 sections</text>
+<path class="ln" d="M140,192 H178"/><path class="ln" d="M320,192 H358"/><path class="ln" d="M500,192 H538"/>
+<path class="ld" d="M624,90 V152"/><text class="e m" x="614" y="128">data/index.json read here</text>
+<path class="ln" d="M610,230 V262 H70 V286"/>
+<rect class="bt" x="0" y="290" width="140" height="76" rx="6"/><text class="c b" x="70" y="314">5 Prompt</text><text class="c" x="70" y="334">the 4 sections</text><text class="c" x="70" y="352">plus the question</text>
+<rect class="bt" x="180" y="290" width="140" height="76" rx="6"/><text class="c b" x="250" y="314">6 Answer</text><text class="c" x="250" y="334">streamed, with</text><text class="c" x="250" y="352">(Section N) cites</text>
+<rect class="bt" x="360" y="290" width="140" height="76" rx="6"/><text class="c b" x="430" y="314">7 Follow-ups</text><text class="c" x="430" y="334">up to 3 next</text><text class="c" x="430" y="352">questions</text>
+<path class="ln" d="M140,328 H178"/><path class="ln" d="M320,328 H358"/>
+</svg>
+<figcaption>Figure 4. The two lanes of the pipeline. The store built in the top lane is what step 4 searches.</figcaption>
+</figure>
+<div class="cols">
+<div>
+<h3>Embeddings</h3>
+<p>An embedding turns a piece of text into a list of 768 numbers. The model is trained so that texts with similar meaning get similar lists. "Can my landlord throw me out?" and a section about eviction land close together, even when they share few words, and across languages.</p>
+<h3>Cosine similarity</h3>
+<p>To compare two lists we measure the angle between them, as arrows from the origin. A small angle means similar meaning. Plain Python does this for the question against all 36 stored vectors. We rank for both the original question and the rewritten query, merge the two rankings by reciprocal rank fusion and keep the four best.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="-1 -1 362 234" role="img" aria-label="Vector space sketch with a question vector close to Section 12">
+<path class="lf" d="M30,210 H340"/><path class="lf" d="M30,210 V28"/>
+<text class="m" x="36" y="16">dimension 2</text><text class="e m" x="350" y="228">dimension 1</text>
+<path class="lf" d="M30,210 L95,35" style="marker-end:url(#ar)"/>
+<text x="101" y="40">Sec 6</text>
+<path class="lf" d="M30,210 L300,175" style="marker-end:url(#ar)"/>
+<text x="304" y="193">Sec 30</text>
+<path class="lf" d="M30,210 L270,125" style="marker-end:url(#ar)"/>
+<text x="276" y="129">Sec 12</text>
+<path class="ln" d="M30,210 L250,90"/>
+<text class="b a" x="250" y="80">Question</text>
+<path class="lf" d="M96,187 A70,70 0 0 0 91.5,176.5"/>
+<text class="m" x="166" y="34">Small angle =</text><text class="m" x="166" y="50">similar meaning</text>
+<circle cx="30" cy="210" r="3.5" fill="#1b1f1d"/>
+</svg>
+<figcaption style="margin-top:1mm">Figure 5. Two dimensions stand in for 768. The question points almost the same way as Section 12.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="n">5</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rows"/></svg>Chunking: one chunk per section</h2>
+<p>Most RAG projects cut documents into fixed-size pieces, which can split a rule in half or glue two unrelated rules together. We did not need to. A statute is already divided into numbered sections that each state one rule, so we use <b>one chunk per section</b>. The ingest step finds each section by its heading pattern, a number followed by a short title, and keeps the full text under it.</p>
+<p>This choice also makes citations exact. The chunk that is retrieved is the section, so the number in the answer maps one to one to the law. Nothing has to be guessed or reassembled.</p>
+<figure>
+<svg viewBox="-1 -1 682 264" role="img" aria-label="A page splitting into numbered section records">
+<rect class="bg" x="0" y="0" width="190" height="254" rx="6"/>
+<rect class="ac" x="16" y="18" width="70" height="8"/><rect x="16" y="34" width="150" height="5" fill="#c5ccc9"/><rect x="16" y="45" width="120" height="5" fill="#c5ccc9"/>
+<rect class="ac" x="16" y="78" width="90" height="8"/><rect x="16" y="94" width="150" height="5" fill="#c5ccc9"/><rect x="16" y="105" width="130" height="5" fill="#c5ccc9"/>
+<rect class="ac" x="16" y="138" width="60" height="8"/><rect x="16" y="154" width="150" height="5" fill="#c5ccc9"/><rect x="16" y="165" width="110" height="5" fill="#c5ccc9"/>
+<text class="m" x="16" y="196">more sections</text>
+<rect class="ac" x="16" y="208" width="80" height="8"/><rect x="16" y="224" width="150" height="5" fill="#c5ccc9"/><rect x="16" y="235" width="100" height="5" fill="#c5ccc9"/>
+<path class="ln" d="M194,22 H316"/><path class="ln" d="M194,82 H316"/><path class="ln" d="M194,142 H316"/><path class="ln" d="M194,212 H316"/>
+<text class="c m" x="255" y="14">split by heading</text>
+<rect class="bt" x="320" y="2" width="150" height="40" rx="6"/><text class="c b" x="395" y="27">Section 1</text>
+<rect class="bt" x="320" y="62" width="150" height="40" rx="6"/><text class="c b" x="395" y="87">Section 2</text>
+<rect class="bt" x="320" y="122" width="150" height="40" rx="6"/><text class="c b" x="395" y="147">Section 3</text>
+<text class="c m" x="395" y="187">...</text>
+<rect class="bt" x="320" y="192" width="150" height="40" rx="6"/><text class="c b" x="395" y="217">Section 36</text>
+<path class="lf" d="M476,22 H494 V212 H476"/><path class="ln" d="M494,117 H516"/>
+<rect class="ac" x="520" y="52" width="160" height="130" rx="6"/>
+<text class="c w b" x="600" y="78">One index.json entry</text>
+<text class="c w" x="600" y="104">section number</text>
+<text class="c w" x="600" y="122">title and full text</text>
+<text class="c w" x="600" y="140">768-number vector</text>
+<text class="c w" x="600" y="164">36 records in total</text>
+</svg>
+<figcaption>Figure 6. The Act on the page becomes 36 section records, one per numbered section.</figcaption>
+</figure>
+<div class="stats">
+<div class="stat"><b>36</b><small>sections, so 36 chunks</small></div>
+<div class="stat"><b>4</b><small>nearest sections sent to the model</small></div>
+<div class="stat"><b>768</b><small>dimensions per embedding</small></div>
+<div class="stat"><b>0.2</b><small>temperature: low, so wording stays close to the law</small></div>
+</div>
+<p>We retrieve four sections because many real questions touch more than one rule, such as late rent, which involves both the rent rule and the eviction rule, while four is still small enough to keep the prompt short and focused.</p>
+</section>
+
+<section id="s6">
+<h2><span class="n">6</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scale"/></svg>Why not train or fine-tune a model?</h2>
+<p>The other way to teach a model a law is to train or fine-tune it on the text. We rejected that. A trained model stores the law as blurred statistics, so it can produce a clause that sounds right but does not exist. For legal information that is the worst failure. Retrieval keeps the law outside the model, in a store we can inspect, and hands the model the exact words each time.</p>
+<figure>
+<svg viewBox="-1 -1 682 294" role="img" aria-label="Comparison of RAG and training across four criteria">
+<rect class="ac" x="160" y="0" width="250" height="40" rx="6"/><text class="c w b" x="285" y="26">RAG (what we built)</text>
+<rect class="dk" x="420" y="0" width="260" height="40" rx="6"/><text class="c w b" x="550" y="26">Train or fine-tune</text>
+<g>
+<text class="b" x="0" y="82">Invented law</text><text class="m" x="0" y="100">risk of made-up rules</text>
+<rect class="bt" x="160" y="52" width="250" height="56" rx="6"/><circle class="ac" cx="180" cy="80" r="7"/><text x="198" y="76">Answer limited to retrieved</text><text x="198" y="94">text; refuses if absent</text>
+<rect class="bg" x="420" y="52" width="260" height="56" rx="6"/><circle fill="#fff" stroke="#3d4542" stroke-width="1.5" cx="440" cy="80" r="7"/><text x="458" y="76">May blend in or invent</text><text x="458" y="94">clauses it never read</text>
+<text class="b" x="0" y="142">Verifiability</text><text class="m" x="0" y="160">can a reader check it?</text>
+<rect class="bt" x="160" y="112" width="250" height="56" rx="6"/><circle class="ac" cx="180" cy="140" r="7"/><text x="198" y="136">Each answer cites a section</text><text x="198" y="154">you can open and read</text>
+<rect class="bg" x="420" y="112" width="260" height="56" rx="6"/><circle fill="#fff" stroke="#3d4542" stroke-width="1.5" cx="440" cy="140" r="7"/><text x="458" y="136">No pointer back to the</text><text x="458" y="154">source of a statement</text>
+<text class="b" x="0" y="202">Cost</text><text class="m" x="0" y="220">money and effort</text>
+<rect class="bt" x="160" y="172" width="250" height="56" rx="6"/><circle class="ac" cx="180" cy="200" r="7"/><text x="198" y="196">Free tier: one embedding</text><text x="198" y="214">call per section, once</text>
+<rect class="bg" x="420" y="172" width="260" height="56" rx="6"/><circle fill="#fff" stroke="#3d4542" stroke-width="1.5" cx="440" cy="200" r="7"/><text x="458" y="196">Paid compute, data prep,</text><text x="458" y="214">repeated test runs</text>
+<text class="b" x="0" y="262">Updating</text><text class="m" x="0" y="280">when the law changes</text>
+<rect class="bt" x="160" y="232" width="250" height="56" rx="6"/><circle class="ac" cx="180" cy="260" r="7"/><text x="198" y="256">Swap the PDF and run</text><text x="198" y="274">the ingest step again</text>
+<rect class="bg" x="420" y="232" width="260" height="56" rx="6"/><circle fill="#fff" stroke="#3d4542" stroke-width="1.5" cx="440" cy="260" r="7"/><text x="458" y="256">Retrain to change a clause;</text><text x="458" y="274">old facts can linger</text>
+</g>
+</svg>
+<figcaption>Figure 7. RAG against training on four criteria. Filled dots mark the stronger option.</figcaption>
+</figure>
+</section>
+
+<section id="s7">
+<h2><span class="n">7</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flow"/></svg>Request flow</h2>
+<p>When the user sends a question, the browser posts the chat to the server. The server rewrites the question into the Act's own legal wording (so "increase rent" finds the section on "enhancement"), embeds both versions, ranks all 36 vectors in Python by cosine similarity, merges the two rankings, builds a prompt from the top four and streams the model's reply back as events. The first event, <code>sources</code>, carries the four sections so the source sheet can open while the text is still being written. The reply comes back in the language and script of the user's message; the app detects Urdu script, Roman Urdu or English in code.</p>
+<figure>
+<svg viewBox="-1 -1 682 426" role="img" aria-label="Sequence diagram of one chat request">
+<g>
+<rect class="ac" x="10" y="0" width="116" height="40" rx="6"/><text class="c w b" x="68" y="25">Browser</text>
+<rect class="ac" x="146" y="0" width="116" height="40" rx="6"/><text class="c w b" x="204" y="25">FastAPI</text>
+<rect class="ac" x="282" y="0" width="116" height="40" rx="6"/><text class="c w b" x="340" y="19">Gemini</text><text class="c w b" x="340" y="34" style="font-size:12px">embedding</text>
+<rect class="ac" x="418" y="0" width="116" height="40" rx="6"/><text class="c w b" x="476" y="19">Cosine</text><text class="c w b" x="476" y="34" style="font-size:12px">search</text>
+<rect class="ac" x="554" y="0" width="116" height="40" rx="6"/><text class="c w b" x="612" y="19">Gemini</text><text class="c w b" x="612" y="34">Flash</text>
+</g>
+<path class="lf2" d="M68,40 V404"/><path class="lf2" d="M204,40 V404"/><path class="lf2" d="M340,40 V404"/><path class="lf2" d="M476,40 V404"/><path class="lf2" d="M612,40 V404"/>
+<path class="ln" d="M68,78 H202"/><text class="c h" x="136" y="71">POST /api/chat</text>
+<path class="ln" d="M204,118 H338"/><text class="c h" x="272" y="111">embed question</text>
+<path class="ld" d="M340,158 H206"/><text class="c h" x="272" y="151">768-number vector</text>
+<path class="ln" d="M204,198 H474"/><text class="c h" x="340" y="191">query: 4 nearest</text>
+<path class="ld" d="M476,238 H206"/><text class="c h" x="340" y="231">4 sections</text>
+<path class="ln" d="M204,278 H610"/><text class="c h" x="476" y="271">prompt: question + 4 sections</text>
+<path class="ld" d="M612,318 H206"/><text class="c h" x="476" y="311">tokens, as they are written</text>
+<path class="ln" d="M204,358 H70"/><text class="c h" x="136" y="351">SSE events</text>
+<text class="m" x="0" y="420" style="font-size:12px">SSE events in order: sources, token (many), followups, done.</text>
+</svg>
+<figcaption>Figure 8. One chat request. Solid arrows are requests; dashed arrows are replies.</figcaption>
+</figure>
+<table>
+<thead><tr><th style="width:31%">Route</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>GET /api/health</code></td><td>Reports whether the store is ready, whether an API key is set, and how many sections are loaded.</td></tr>
+<tr><td><code>GET /api/sections</code></td><td>Returns all 36 sections in order, with number, title and text. Powers Browse the Act.</td></tr>
+<tr><td><code>POST /api/chat</code></td><td>Takes the messages and language choice; streams sources, tokens, follow-ups and done as events. On failure it sends one error event in plain words.</td></tr>
+<tr><td><code>POST /api/transcribe</code></td><td>Takes a recorded audio clip and returns its text, which is then used as the question.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="s8">
+<h2><span class="n">8</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Guardrails</h2>
+<p>A fluent model will answer anything if allowed. The guardrails make it answer less, on purpose. Five rules keep the bot inside the law.</p>
+<figure>
+<svg viewBox="-1 -1 682 320" role="img" aria-label="Decision flow from question to cited answer or refusal">
+<rect class="bt" x="0" y="100" width="100" height="56" rx="6"/><text class="c b" x="50" y="125">Question</text><text class="c m" x="50" y="144">from the user</text>
+<path class="ln" d="M100,128 H128"/>
+<rect class="bt" x="132" y="100" width="130" height="56" rx="6"/><text class="c b" x="197" y="125">Retrieve</text><text class="c m" x="197" y="144">top 4 sections</text>
+<path class="ln" d="M262,128 H290"/>
+<path class="bx" d="M370,78 L450,128 L370,178 L290,128 Z"/><text class="c b" x="370" y="124">Do the sections</text><text class="c b" x="370" y="142">cover it?</text>
+<path class="ln" d="M450,128 H504"/><text class="c m" x="477" y="120">yes</text>
+<rect class="ac" x="508" y="76" width="172" height="104" rx="6"/>
+<text class="c w b" x="594" y="102">Answer</text><text class="c w" x="594" y="124">from those sections</text><text class="c w" x="594" y="142">cited as (Section N)</text><text class="c w" x="594" y="160">temperature 0.2</text>
+<path class="ln" d="M370,178 V218"/><text class="m" x="378" y="204">no</text>
+<rect class="bg" x="230" y="222" width="280" height="88" rx="6"/>
+<text class="c b" x="370" y="248">Fixed refusal</text><text class="c" x="370" y="270">I couldn't find this in the Punjab</text><text class="c" x="370" y="288">Rented Premises Act 2009.</text>
+</svg>
+<figcaption>Figure 9. Every question ends in a cited answer or in the fixed refusal.</figcaption>
+</figure>
+<ol>
+<li><b>Only the retrieved sections.</b> The prompt contains the four sections and the question. The model is told to use nothing else.</li>
+<li><b>A fixed refusal sentence.</b> When the Act does not cover the question, the reply is exactly <i>I couldn't find this in the Punjab Rented Premises Act 2009.</i> It is translated when the user writes Urdu or Roman Urdu.</li>
+<li><b>Citations.</b> Answers cite sections as (Section 12) or (Sections 7 and 15). The source sheet shows the cited text beside the answer.</li>
+<li><b>Low temperature.</b> We set it to 0.2, so the model stays close to the wording of the law and varies little between runs.</li>
+<li><b>A "not legal advice" line.</b> The interface states that the bot explains the Act and does not replace a lawyer.</li>
+</ol>
+<h3>Rate limiting</h3>
+<p>The server limits each IP address to 8 questions per minute and 60 per day, and to 5 voice transcriptions per minute. Over the limit, the user sees "You've asked a lot in a short time. Try again in N seconds." inline with a Retry button, in their interface language. On top of that, when Gemini itself returns a rate-limit error, the server retries once after a short wait. This protects the free Gemini key and keeps the service usable for everyone. The counters live in memory, so on Vercel each running instance counts separately, which is fine for a student project.</p>
+<figure>
+<svg viewBox="-1 -1 682 262" role="img" aria-label="Rate limit check per IP address before the Gemini call">
+<rect class="bt" x="0" y="90" width="100" height="56" rx="6"/><text class="c b" x="50" y="115">Browser</text><text class="c m" x="50" y="134" style="font-size:12px">one IP address</text>
+<path class="ln" d="M100,118 H128"/>
+<rect class="bt" x="132" y="70" width="170" height="96" rx="6"/><text class="c b" x="217" y="92">Counters per IP</text><text class="c" x="217" y="112">8 questions / minute</text><text class="c" x="217" y="130">60 questions / day</text><text class="c" x="217" y="148">5 voice clips / minute</text>
+<path class="ln" d="M302,90 H380"/><text class="c m h" x="341" y="82" style="font-size:12px">within limit</text>
+<rect class="ac" x="382" y="36" width="298" height="72" rx="6"/><text class="c w b" x="531" y="62">Server calls Gemini</text><text class="c w" x="531" y="82" style="font-size:12px">on a rate-limit error from Gemini,</text><text class="c w" x="531" y="98" style="font-size:12px">retry once after a short wait</text>
+<path class="ln" d="M217,166 V216 H380"/><text class="m" x="225" y="196" style="font-size:12px">over limit</text>
+<rect class="bg" x="382" y="180" width="298" height="72" rx="6"/><text class="c b" x="531" y="202">Blocked, shown inline</text><text class="c" x="531" y="222" style="font-size:12px">You've asked a lot in a short time.</text><text class="c" x="531" y="240" style="font-size:12px">Try again in N seconds. [Retry]</text>
+</svg>
+<figcaption>Figure 10. The limit check runs before Gemini is called. The message appears in the interface language.</figcaption>
+</figure>
+</section>
+
+<section id="s9">
+<h2><span class="n">9</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Testing</h2>
+<p>We test the whole pipeline with thirteen questions, written the way a tenant would ask. Ten check retrieval: a test passes when at least one expected section is among the four sections retrieved. One is off-topic and must be refused with the exact refusal sentence. Two, in Roman Urdu and Urdu script, check the full answer: it must cite the right section and must not refuse.</p>
+<figure>
+<svg viewBox="-1 -1 682 94" role="img" aria-label="Test procedure in five steps">
+<rect class="bt" x="0" y="8" width="116" height="62" rx="6"/><text class="c b" x="58" y="34">Question</text><text class="c m" x="58" y="53">13 prompts</text>
+<rect class="bt" x="141" y="8" width="116" height="62" rx="6"/><text class="c b" x="199" y="34">Retrieve</text><text class="c m" x="199" y="53">top 4 sections</text>
+<rect class="bt" x="282" y="8" width="116" height="62" rx="6"/><text class="c b" x="340" y="34">Compare</text><text class="c m" x="340" y="53">to expected</text>
+<rect class="bt" x="423" y="8" width="116" height="62" rx="6"/><text class="c b" x="481" y="34">Check refusal</text><text class="c m" x="481" y="53">off-topic only</text>
+<rect class="ac" x="564" y="8" width="116" height="62" rx="6"/><text class="c w b" x="622" y="34">Pass or fail</text><text class="c w" x="622" y="53">one table row</text>
+<path class="ln" d="M116,39 H139"/><path class="ln" d="M257,39 H280"/><path class="ln" d="M398,39 H421"/><path class="ln" d="M539,39 H562"/>
+</svg>
+<figcaption>Figure 11. How each test question is run and judged.</figcaption>
+</figure>
+<h3>The test questions</h3>
+<table>
+<thead><tr><th style="width:8%">#</th><th>Question</th><th style="width:26%">Expected</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Can my landlord evict me without notice?</td><td>Section 15</td></tr>
+<tr><td>2</td><td>What happens if I pay the rent late?</td><td>Sections 7, 15</td></tr>
+<tr><td>3</td><td>Can my landlord cut off my electricity?</td><td>Section 12</td></tr>
+<tr><td>4</td><td>How long does a rent case take?</td><td>Section 27</td></tr>
+<tr><td>5</td><td>Can I sublet my shop?</td><td>Section 11</td></tr>
+<tr><td>6</td><td>What if the landlord refuses to take my rent?</td><td>Section 20</td></tr>
+<tr><td>7</td><td>Can the landlord enter the premises at any time?</td><td>Sections 12, 13</td></tr>
+<tr><td>8</td><td>Can the landlord increase the rent whenever he wants?</td><td>Section 6</td></tr>
+<tr><td>9</td><td>How much security deposit can be taken?</td><td>Section 6</td></tr>
+<tr><td>10</td><td>The landlord sold the house. Do I have to leave?</td><td>Section 30</td></tr>
+<tr><td>11</td><td>Off-topic question (for example, a recipe)</td><td>Refusal sentence</td></tr>
+<tr><td>12</td><td>Roman Urdu: Kya malik makan bina notice ke nikal sakta hai?</td><td>Section 15, answered</td></tr>
+<tr><td>13</td><td lang="ur" dir="rtl">کیا مالک مکان جب چاہے کرایہ بڑھا سکتا ہے؟</td><td>Section 6, answered</td></tr>
+</tbody>
+</table>
+<h3>Results</h3>
+<table id="test-results">
+<thead><tr><th style="width:7%">#</th><th>Question</th><th style="width:18%">Expected</th><th style="width:22%">Retrieved</th><th style="width:12%">Result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Evict without notice</td><td>Section 15</td><td>15, 21, 36, 13</td><td>Pass</td></tr>
+<tr><td>2</td><td>Late paying rent</td><td>Sections 7, 15</td><td>7, 15, 24, 20</td><td>Pass</td></tr>
+<tr><td>3</td><td>Cut off my electricity</td><td>Section 12</td><td>12, 24, 14, 15</td><td>Pass</td></tr>
+<tr><td>4</td><td>How long does a rent case take</td><td>Section 27</td><td>27, 25, 19, 21</td><td>Pass</td></tr>
+<tr><td>5</td><td>Sublet my shop</td><td>Section 11</td><td>11, 15, 30, 12</td><td>Pass</td></tr>
+<tr><td>6</td><td>Landlord refuses to take rent</td><td>Section 20</td><td>20, 24, 15, 7</td><td>Pass</td></tr>
+<tr><td>7</td><td>Landlord enter my house anytime</td><td>Sections 12, 13</td><td>12, 13, 5, 10</td><td>Pass</td></tr>
+<tr><td>8</td><td>Increase rent anytime</td><td>Section 6</td><td>15, 12, 17, 6</td><td>Pass</td></tr>
+<tr><td>9</td><td>Security deposit</td><td>Section 6</td><td>6, 20, 24, 12</td><td>Pass</td></tr>
+<tr><td>10</td><td>Landlord sold the house</td><td>Section 30</td><td>30, 10, 8, 15</td><td>Pass</td></tr>
+<tr><td>11</td><td>What is the punishment for theft?</td><td>Refusal sentence</td><td>Refusal sentence</td><td>Pass</td></tr>
+<tr><td>12</td><td>Roman Urdu: Kya malik makan bina notice ke nikal sakta hai?</td><td>Section 15 cited, no refusal</td><td>Section 15 cited</td><td>Pass</td></tr>
+<tr><td>13</td><td lang="ur">Urdu: کیا مالک مکان جب چاہے کرایہ بڑھا سکتا ہے؟</td><td>Section 6 cited, no refusal</td><td>Section 6 cited</td><td>Pass</td></tr>
+<tr><td colspan="5"><b>13 of 13 passed.</b></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="s10">
+<h2><span class="n">10</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>How to run it on any machine</h2>
+<p>The project runs from its own folder and needs no installer, database or account other than a free key.</p>
+<figure>
+<svg viewBox="-1 -1 682 162" role="img" aria-label="Four setup steps">
+<rect class="bt" x="0" y="0" width="152" height="140" rx="6"/><circle class="ac" cx="76" cy="30" r="14"/><text class="c w b" x="76" y="35">1</text><text class="c b" x="76" y="68">Install Python</text><text class="c" x="76" y="92">version 3.11</text><text class="c" x="76" y="110">or newer</text>
+<rect class="bt" x="176" y="0" width="152" height="140" rx="6"/><circle class="ac" cx="252" cy="30" r="14"/><text class="c w b" x="252" y="35">2</text><text class="c b" x="252" y="68">Get a free key</text><text class="c" x="252" y="92">from Google</text><text class="c" x="252" y="110">AI Studio</text>
+<rect class="bt" x="352" y="0" width="152" height="140" rx="6"/><circle class="ac" cx="428" cy="30" r="14"/><text class="c w b" x="428" y="35">3</text><text class="c b" x="428" y="68">Put it in .env</text><text class="c" x="428" y="92">as GEMINI_API_KEY</text><text class="c" x="428" y="110">in the project folder</text>
+<rect class="ac" x="528" y="0" width="152" height="140" rx="6"/><circle fill="#fff" cx="604" cy="30" r="14"/><text class="c a b" x="604" y="35">4</text><text class="c w b" x="604" y="68">Run it</text><text class="c w" x="604" y="92">run.bat or</text><text class="c w" x="604" y="110">./run.sh</text>
+<path class="ln" d="M152,70 H174"/><path class="ln" d="M328,70 H350"/><path class="ln" d="M504,70 H526"/>
+</svg>
+<figcaption>Figure 12. Four steps from a fresh machine to a running app.</figcaption>
+</figure>
+<ol>
+<li><b>Install Python 3.11 or newer</b> from python.org. On Windows, tick "Add Python to PATH" in the installer.</li>
+<li><b>Get a free key</b> at Google AI Studio (aistudio.google.com) by signing in with a Google account and choosing Create API key.</li>
+<li><b>Save the key</b> in a file called <code>.env</code> in the project folder, on one line:
+<pre>GEMINI_API_KEY=your-key-here</pre></li>
+<li><b>Start the app.</b> On Windows double-click <code>run.bat</code>. On macOS or Linux run <code>./run.sh</code>. The first start installs the libraries and reads the Act into <code>data/index.json</code>, then the browser opens at <code>http://127.0.0.1:8000</code>. Or open the live site on Vercel instead.</li>
+</ol>
+</section>
+
+<section id="s11">
+<h2><span class="n">11</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>Limitations and future work</h2>
+<p>The assistant is a study project and has clear limits. We list them plainly, together with what we would do next.</p>
+<figure>
+<svg viewBox="-1 -1 682 320" role="img" aria-label="Limitations matched to future work">
+<rect class="dk" x="0" y="0" width="280" height="30" rx="5"/><text class="c w b" x="140" y="20">Limitation today</text>
+<rect class="ac" x="400" y="0" width="280" height="30" rx="5"/><text class="c w b" x="540" y="20">Future work</text>
+<rect class="bg" x="0" y="42" width="280" height="44" rx="6"/><text x="16" y="69">One law only</text>
+<rect class="bt" x="400" y="42" width="280" height="44" rx="6"/><text x="416" y="69">Add more tenancy laws and rules</text>
+<path class="ln" d="M284,64 H396"/>
+<rect class="bg" x="0" y="98" width="280" height="44" rx="6"/><text x="16" y="125">Needs internet and an online model</text>
+<rect class="bt" x="400" y="98" width="280" height="44" rx="6"/><text x="416" y="125">Offer an optional local model</text>
+<path class="ln" d="M284,120 H396"/>
+<rect class="bg" x="0" y="154" width="280" height="44" rx="6"/><text x="16" y="174">Urdu read-aloud quality depends</text><text x="16" y="190">on the device voices</text>
+<rect class="bt" x="400" y="154" width="280" height="44" rx="6"/><text x="416" y="181">Let users pick the best voice</text>
+<path class="ln" d="M284,176 H396"/>
+<rect class="bg" x="0" y="210" width="280" height="44" rx="6"/><text x="16" y="237">Not legal advice</text>
+<rect class="bt" x="400" y="210" width="280" height="44" rx="6"/><text x="416" y="237">Have a lawyer review answers</text>
+<path class="ln" d="M284,232 H396"/>
+<rect class="bg" x="0" y="266" width="280" height="44" rx="6"/><text x="16" y="293">Web page only</text>
+<rect class="bt" x="400" y="266" width="280" height="44" rx="6"/><text x="416" y="293">A WhatsApp interface</text>
+<path class="ln" d="M284,288 H396"/>
+</svg>
+<figcaption>Figure 13. Each limitation and the step we would take to address it.</figcaption>
+</figure>
+<ul>
+<li><b>One law only.</b> The assistant knows the Punjab Rented Premises Act 2009 and nothing else. Related rules, such as court procedure or other provinces, are outside its reach.</li>
+<li><b>Online model.</b> Embedding, answering and transcription call Gemini, so it needs internet and a valid key, and it is bound by that service's limits.</li>
+<li><b>Voice quality.</b> Read aloud uses the voices installed on the user's device. Urdu voices are missing or poor on some devices.</li>
+<li><b>Not legal advice.</b> The bot explains what the Act says. It cannot judge the facts of a case or replace a lawyer.</li>
+</ul>
+<p>We think the most valuable next step is a lawyer's review of the answers to a wide test set, followed by more laws and a WhatsApp interface, where most tenants already are.</p>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Kirayadar: Tenant Rights Assistant</title>
+<meta name="description" content="Your rights as a tenant, straight from the Act.">
+<meta property="og:title" content="Kirayadar: Tenant Rights Assistant">
+<meta property="og:description" content="Your rights as a tenant, straight from the Act.">
+<meta property="og:image" content="og-card.svg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Instrument+Serif&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("rpa.theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M9.56 2.14 A7.5 7.5 0 1 0 17.94 12.34 A6.6 6.6 0 0 1 9.56 2.14 Z"/><path d="M13.40 5.60 L14.11 7.33 L15.97 7.47 L14.54 8.67 L14.99 10.48 L13.40 9.50 L11.81 10.48 L12.26 8.67 L10.83 7.47 L12.69 7.33Z"/><path d="M11 17V22.8M11 19.5H14.5M11 21.8H13.5"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 4h11a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 7V5h4v2M6.5 7l.8 12h9.4l.8-12M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.6 5.2 3.6 8.5s-1.1 6.1-3.6 8.5c-2.5-2.4-3.6-5.2-3.6-8.5s1.1-6.1 3.6-8.5z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" data-aria="chatsAria">
+    <div class="sb-head">
+      <button class="icon-btn" id="sbClose" data-aria="closeSb"><svg class="i"><use href="#i-sidebar"/></svg></button>
+      <span class="brand"><svg class="i mark"><use href="#i-mark"/></svg><span class="wordmark">Kirayadar</span></span>
+    </div>
+    <p class="gov" id="gov" data-i18n="gov"></p>
+    <div class="sb-actions">
+      <button class="row-btn" id="newChat"><svg class="i"><use href="#i-plus"/></svg><span data-i18n="newChat"></span></button>
+      <button class="row-btn" id="browseBtn"><svg class="i"><use href="#i-book"/></svg><span data-i18n="browse"></span></button>
+    </div>
+    <div class="sb-scroll" id="history" data-aria="histAria"></div>
+    <div class="browse" id="browse" hidden>
+      <div class="browse-head">
+        <button class="icon-btn" id="browseBack" data-aria="back"><svg class="i"><use href="#i-back"/></svg></button>
+        <span class="browse-title" data-i18n="browseTitle"></span>
+      </div>
+      <label class="search">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input id="browseSearch" type="search" data-ph="searchPh" autocomplete="off" dir="auto" data-aria="searchAria">
+      </label>
+      <ul class="sec-list" id="secList"></ul>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="topbar">
+      <div class="tb-left"><button class="icon-btn" id="sbOpen" data-aria="openSb"><svg class="i"><use href="#i-sidebar"/></svg></button></div>
+      <div class="tb-right">
+        <button class="icon-btn" id="exportBtn" data-aria="export"><svg class="i"><use href="#i-export"/></svg></button>
+        <div class="menu-wrap">
+          <button class="chip-btn" id="uiBtn" aria-haspopup="menu" aria-expanded="false" data-aria="uiLang"><svg class="i"><use href="#i-globe"/></svg><span id="uiLabel">EN</span></button>
+          <div class="menu" id="uiMenu" role="menu" hidden>
+            <button role="menuitemradio" data-ui="en" dir="ltr">English</button>
+            <button role="menuitemradio" data-ui="ur" dir="rtl" class="ur">اردو</button>
+            <button role="menuitemradio" data-ui="roman" dir="ltr">Roman Urdu</button>
+          </div>
+        </div>
+        <button class="icon-btn" id="themeBtn" aria-label="Switch theme">
+          <svg class="i ic-sun"><use href="#i-sun"/></svg><svg class="i ic-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="banner" id="banner" data-i18n="banner" hidden></div>
+
+    <div class="stage empty" id="stage">
+      <div class="hero" id="hero">
+        <svg class="i mark hero-mark"><use href="#i-mark"/></svg>
+        <h1 id="greeting">Hello</h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+
+      <div class="scroller" id="scroller"><div class="thread" id="thread" aria-live="polite"></div></div>
+
+      <div class="dock" id="dock">
+        <button class="jump" id="jump" data-aria="jump" hidden><svg class="i"><use href="#i-down"/></svg></button>
+        <div class="composer" id="composer">
+          <textarea id="input" rows="1" dir="auto" data-ph="ph" data-aria="qAria" enterkeyhint="send"></textarea>
+          <div class="c-row">
+            <div class="c-left"></div>
+            <div class="c-right">
+              <span class="rec-time" id="recTime" hidden>0:00</span>
+              <button class="icon-btn" id="micBtn" data-aria="mic"><svg class="i"><use href="#i-mic"/></svg></button>
+              <button class="send" id="sendBtn" data-aria="send" disabled><svg class="i ic-send"><use href="#i-send"/></svg><svg class="i ic-stop"><use href="#i-stop"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="suggest" id="suggest"></div>
+        <p class="foot" data-i18n="foot"></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="setup" id="setup" hidden>
+  <div class="setup-card">
+    <svg class="i mark hero-mark"><use href="#i-mark"/></svg>
+    <h2 data-i18n="setupH"></h2>
+    <p data-i18n="setupP"></p>
+    <ol>
+      <li><span class="sn">1</span><span data-html="s1"></span></li>
+      <li><span class="sn">2</span><span data-html="s2"></span></li>
+      <li><span class="sn">3</span><span data-i18n="s3"></span></li>
+    </ol>
+    <button class="primary" id="recheck" data-i18n="check"></button>
+  </div>
+</section>
+
+<div class="scrim sheet-scrim" id="sheetScrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" inert>
+  <div class="sheet-head" id="sheetGrab">
+    <span class="grabber" aria-hidden="true"></span>
+    <div class="sheet-bar">
+      <button class="icon-btn" id="sheetClose" data-aria="close"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <div class="sheet-body" id="sheetBody">
+    <div class="sheet-num" id="sheetNum"></div>
+    <h2 class="sheet-title" id="sheetTitle" dir="auto"></h2>
+    <div class="sheet-text" id="sheetText" dir="auto"></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button id="toastAct" hidden></button></div>
+
+<script src="app.js"></script>
+</body>
+</html>

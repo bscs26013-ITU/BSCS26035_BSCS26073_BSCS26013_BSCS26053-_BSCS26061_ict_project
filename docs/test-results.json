@@ -1,0 +1,164 @@
+[
+  {
+    "question": "evict without notice",
+    "expected": [
+      "15"
+    ],
+    "retrieved": [
+      "15",
+      "21",
+      "36",
+      "13"
+    ],
+    "pass": true
+  },
+  {
+    "question": "late paying rent",
+    "expected": [
+      "7",
+      "15"
+    ],
+    "retrieved": [
+      "7",
+      "15",
+      "24",
+      "20"
+    ],
+    "pass": true
+  },
+  {
+    "question": "cut off my electricity",
+    "expected": [
+      "12"
+    ],
+    "retrieved": [
+      "12",
+      "24",
+      "14",
+      "15"
+    ],
+    "pass": true
+  },
+  {
+    "question": "how long does a rent case take",
+    "expected": [
+      "27"
+    ],
+    "retrieved": [
+      "27",
+      "25",
+      "19",
+      "21"
+    ],
+    "pass": true
+  },
+  {
+    "question": "sublet my shop",
+    "expected": [
+      "11"
+    ],
+    "retrieved": [
+      "11",
+      "15",
+      "30",
+      "12"
+    ],
+    "pass": true
+  },
+  {
+    "question": "landlord refuses to take rent",
+    "expected": [
+      "20"
+    ],
+    "retrieved": [
+      "20",
+      "24",
+      "15",
+      "7"
+    ],
+    "pass": true
+  },
+  {
+    "question": "landlord enter my house anytime",
+    "expected": [
+      "12",
+      "13"
+    ],
+    "retrieved": [
+      "12",
+      "13",
+      "5",
+      "10"
+    ],
+    "pass": true
+  },
+  {
+    "question": "increase rent anytime",
+    "expected": [
+      "6"
+    ],
+    "retrieved": [
+      "15",
+      "12",
+      "17",
+      "6"
+    ],
+    "pass": true
+  },
+  {
+    "question": "security deposit",
+    "expected": [
+      "6"
+    ],
+    "retrieved": [
+      "6",
+      "20",
+      "24",
+      "12"
+    ],
+    "pass": true
+  },
+  {
+    "question": "landlord sold the house",
+    "expected": [
+      "30"
+    ],
+    "retrieved": [
+      "30",
+      "10",
+      "8",
+      "15"
+    ],
+    "pass": true
+  },
+  {
+    "question": "What is the punishment for theft?",
+    "expected": [
+      "couldn't find"
+    ],
+    "retrieved": [
+      "I couldn't find this in the Punjab Rented Premises Act 2009.\nThis is general inf"
+    ],
+    "pass": true
+  },
+  {
+    "question": "kya malik makan bina notice ke nikal sakta hai?",
+    "expected": [
+      "Section 15"
+    ],
+    "retrieved": [
+      "Agar tenant apni zimmedariyan ya tenancy agreement ki sharten poori nahi karta, "
+    ],
+    "pass": true
+  },
+  {
+    "question": "کیا مالک مکان جب چاہے کرایہ بڑھا سکتا ہے؟",
+    "expected": [
+      "Section 6"
+    ],
+    "retrieved": [
+      "پنجاب رینٹڈ پریمائسز ایکٹ 2009 کے مطابق، کرائے کے معاہدے میں کرائے کی شرح اور اس"
+    ],
+    "pass": true
+  }
+]
